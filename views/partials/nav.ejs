@@ -1,0 +1,65 @@
+<nav class="navbar navbar-expand-lg navbar-light" data-bs-theme="light">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Blogify</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNavDropdown"
+      aria-controls="navbarNavDropdown"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/">Home</a>
+        </li>
+        <% if (locals.user) { %>
+        <li class="nav-item">
+          <a class="nav-link" href="/blog/add-new">Add Blog</a>
+        </li>
+         <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            <%= user.fullName %>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/user/profile">View Profile</a></li>
+            <li><a class="dropdown-item" href="/user/logout">Logout</a></li>
+          </ul>
+        </li>
+        <% } else { %>
+            <li class="nav-item"><a class="nav-link" href="/user/signup">Create Account</a></li>
+            <li class="nav-item"><a class="nav-link" href="/user/signin">Sign In</a></li>
+            <% } %>
+       
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<% if (locals.error) { %>
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1055;">
+  <div class="toast show shadow text-bg-danger" role="alert">
+    <div class="d-flex">
+      <div class="toast-body">
+        <strong>Error</strong><br />
+        <%= locals.error %>
+      </div>
+      <button
+        type="button"
+        class="btn-close me-2 m-auto"
+        data-bs-dismiss="toast"
+      ></button>
+    </div>
+  </div>
+</div>
+<% } %>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('./partials/head') %>
+  <title>Blog | Blogify</title>
+
+  <style>
+    .author-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .author-box img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .comment-box {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .comment-box img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+
+<body>
+  <%- include('./partials/nav') %>
+
+  <div class="container mt-4">
+    <div class="row justify-content-center">
+      <div class="col-md-9 col-lg-8">
+
+        <h1 class="mb-3"><%= blog.title %></h1>
+
+        <div class="author-box text-muted mb-4">
+          <% if (blog.createdBy?.profileImageURL) { %>
+            <img src="<%= blog.createdBy.profileImageURL %>" />
+          <% } %>
+          <div>
+            <strong>
+              <%= blog.createdBy?.fullName || 'Unknown' %>
+            </strong>
+            <div style="font-size: 0.85rem;">
+              <%= blog.createdAt.toDateString() %>
+            </div>
+          </div>
+        </div>
+
+        <% if (blog.coverImageURL) { %>
+          <img
+            src="<%= blog.coverImageURL %>"
+            class="img-fluid rounded mb-4"
+          />
+        <% } %>
+
+        <div class="blog-content mb-5">
+          <%- blog.body.replace(/\n/g, '<br>') %>
+        </div>
+
+        <h4 class="mb-3">Comments (<%= comments.length %>)</h4>
+
+        <% if (user) { %>
+          <form
+            action="/blog/comment/<%= blog._id %>"
+            method="post"
+            class="mb-4"
+          >
+            <input
+              type="text"
+              name="content"
+              class="form-control mb-2"
+              placeholder="Write a comment..."
+              required
+            />
+            <button class="btn btn-sm btn-primary">Post Comment</button>
+          </form>
+        <% } %>
+
+        <% if (!comments || comments.length === 0) { %>
+          <p class="text-muted">No comments yet.</p>
+        <% } else { %>
+          <% comments.forEach(comment => { %>
+            <div class="comment-box">
+              <% if (comment.createdBy?.profileImageURL) { %>
+                <img src="<%= comment.createdBy.profileImageURL %>" />
+              <% } %>
+              <div>
+                <strong>
+                  <%= comment.createdBy?.fullName || 'Unknown' %>
+                </strong>
+                <p class="mb-1"><%= comment.content %></p>
+                <small class="text-muted">
+                  <%= comment.createdAt.toDateString() %>
+                </small>
+              </div>
+            </div>
+          <% }) %>
+        <% } %>
+
+      </div>
+    </div>
+  </div>
+
+  <%- include('./partials/scripts') %>
+</body>
+</html>

@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg-color-main: #f8fafc;
+  --bg-color-surface: #ffffff;
+  --border-color: #e2e8f0;
+  
+  --primary-color: #4f46e5;
+  --primary-color-hover: #4338ca;
+  
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-hover: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg-color-main) !important;
+  color: var(--text-main) !important;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+}
+
+/* Navbar */
+.navbar {
+  background-color: var(--bg-color-surface) !important;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+}
+.navbar-brand {
+  font-weight: 800;
+  color: var(--primary-color) !important;
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+}
+.nav-link {
+  color: var(--text-muted) !important;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+}
+.nav-link:hover, .nav-link.active {
+  color: var(--primary-color) !important;
+}
+
+/* Cards */
+.card {
+  background-color: var(--bg-color-surface) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: #cbd5e1 !important;
+}
+.card-title {
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+.card-text {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.card-body {
+  padding: 1.5rem;
+}
+.card-img-top {
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--primary-color) !important;
+  border: none !important;
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
+  color: #ffffff !important;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary:hover {
+  background-color: var(--primary-color-hover) !important;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Inputs & Forms */
+.form-control, .form-select {
+  background-color: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 8px;
+  color: var(--text-main) !important;
+  padding: 0.75rem 1rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1) !important;
+  outline: none;
+}
+.form-label {
+  color: var(--text-main);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+.form-control::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+/* Toasts / Alerts */
+.toast {
+  background-color: #ffffff !important;
+  border: 1px solid var(--border-color) !important;
+  border-left: 4px solid #ef4444 !important;
+  color: var(--text-main) !important;
+  box-shadow: var(--shadow-md);
+  border-radius: 8px;
+}
+.text-bg-danger {
+  background-color: transparent !important;
+}
+.toast .btn-close {
+  filter: none;
+}
+
+/* Container Spacing Adjustment */
+.container {
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+}
+
+/* Profile / Blog Page Details */
+.blog-content {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--text-main);
+}
+.comment-section {
+  background-color: var(--bg-color-surface);
+  border-radius: 12px;
+  padding: 2rem;
+  border: 1px solid var(--border-color);
+  margin-top: 3rem;
+  box-shadow: var(--shadow-sm);
+}
+.comment-box {
+  background-color: var(--bg-color-main);
+  border-radius: 8px;
+  padding: 1.25rem;
+  border: 1px solid var(--border-color);
+  margin-bottom: 1rem;
+}
+
+/* Utilities */
+.text-muted {
+  color: var(--text-muted) !important;
+}
+.bg-light {
+  background-color: transparent !important;
+}
+.shadow-sm {
+  box-shadow: var(--shadow-sm) !important;
+}
